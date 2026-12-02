@@ -35,6 +35,18 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;b
 .bm240-cal-grid{margin-top:15px}.bm240-pad{min-height:65px;background:#f5f8f8;border-radius:8px}
 @media(max-width:680px){.bm240-days{grid-template-columns:repeat(2,minmax(0,1fr))}.bm240-weeklabels{display:none}.bm240-day{min-height:74px}.bm240-pad{display:none}}
 #bm414ChartFilters [hidden]{display:none!important}#bm414ChartFilters select,#bm414ChartFilters input{width:100%;box-sizing:border-box}#chartScope{margin:8px 0 0}.bars .barcol{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;min-width:24px;flex:1 0 24px;cursor:pointer}.bars .barcol:focus-visible{outline:2px solid #1686bf;outline-offset:1px}.bars .barcol .bar{background:transparent;box-sizing:border-box;min-height:0}.bars .barcol small{white-space:nowrap}.bars .barcol .bar:empty{border-bottom:1px solid #bad0dc}#chartTimelineHint{min-height:18px}#chartClearBar[hidden]{display:none!important}#chartDistributionScope{margin:6px 0 8px}#chartClearBar{margin:0 0 8px}.bars .barcol[aria-pressed="true"]{outline:2px solid #1686bf;outline-offset:-2px}.bars .barcol[aria-pressed="true"] small{font-weight:750}
+
+/* Navegação do calendário: período e visualização independentes. */
+#calendarioControle .bm-cal-toolbar{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;margin:14px 0!important}
+#calendarioControle .bm-cal-nav{display:flex;align-items:center;gap:5px;min-width:0}
+#calendarioControle .bm-cal-nav button{width:38px!important;min-height:38px!important;padding:0!important;font-size:26px!important;line-height:1!important;flex:0 0 38px}
+#calendarioControle #calTitle{display:block!important;order:0!important;text-align:center;font-size:16px!important;font-weight:750;min-width:160px;max-width:100%;padding:0 5px;text-transform:capitalize;line-height:1.3}
+#calendarioControle #calToday{min-height:38px!important;padding:7px 14px!important;font-size:13px!important}
+#calendarioControle .bm-cal-modes{display:inline-flex;align-items:stretch;margin-left:auto;gap:2px;padding:3px;background:#eef3f5;border:1px solid #cedde4;border-radius:9px}
+#calendarioControle .bm-cal-modes button{min-height:32px!important;padding:6px 12px!important;font-size:13px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;white-space:nowrap}
+#calendarioControle .bm-cal-modes button.active{background:#164e63!important;color:#fff!important;border-color:#164e63!important;font-weight:750!important}
+#calendarioControle .bm-cal-toolbar button:focus-visible{outline:2px solid #1686bf!important;outline-offset:2px}
+@media(max-width:620px){#calendarioControle .bm-cal-nav{flex:1 1 220px;justify-content:space-between}#calendarioControle #calTitle{min-width:0;flex:1;font-size:15px!important}#calendarioControle .bm-cal-modes{margin-left:0;width:100%}#calendarioControle .bm-cal-modes button{flex:1}}
 </style></head>
 <body><header><h1>Controle de Estudos</h1><p>Horas líquidas, planejamento, questões, ciclos e revisões de conteúdo — independente do SRS dos flashcards.</p>
 <nav id="tabs" aria-label="Módulos do controle de estudos">
@@ -110,7 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;b
 <section class="pane" id="calendarioControle">
 <div class="panel"><h2>Calendário de estudos</h2><p class="muted">Planejamento e horas efetivamente registradas são distintos. Nenhuma tarefa concluída modifica o SRS.</p><div class="notice"><b>Revisões do Banco Mestre — somente leitura.</b> O Controle não cria avaliações SRS nem altera datas dos cartões. Consulte a agenda existente para vencimentos verificados.
 <div class="actions"><button type="button" id="bm240-open-srs">Abrir planejamento SRS existente</button><span id="bm240-srs-status" class="muted" role="status">Histórico conhecido não significa agenda canônica atualizada.</span></div></div>
-<div class="actions"><button type="button" data-cal-mode="day">Dia</button><button type="button" data-cal-mode="week">Semana</button><button type="button" data-cal-mode="month" class="active">Mês</button><button type="button" id="calPrev">Anterior</button><button type="button" id="calToday">Hoje</button><button type="button" id="calNext">Próximo</button><strong id="calTitle" role="status"></strong></div>
+<div class="actions bm-cal-toolbar" role="group" aria-label="Navegação do calendário"><div class="bm-cal-nav"><button type="button" id="calPrev" aria-label="Período anterior" title="Período anterior">‹</button><strong id="calTitle" role="status" aria-live="polite"></strong><button type="button" id="calNext" aria-label="Próximo período" title="Próximo período">›</button></div><button type="button" id="calToday" title="Voltar à data de hoje">Hoje</button><div class="bm-cal-modes" role="group" aria-label="Visualização do calendário"><button type="button" data-cal-mode="day">Dia</button><button type="button" data-cal-mode="week">Semana</button><button type="button" data-cal-mode="month" class="active">Mês</button></div></div>
 <div id="calGrid" class="bm240-cal-grid" aria-label="Calendário interativo"></div>
 </div><div class="panel"><h3 id="calDayTitle">Atividades do dia</h3><div id="calDaySummary"></div>
 <form id="planForm"><h3>Planejar atividade</h3><div class="fields"><label>Data<input type="date" id="planDate" required></label>
