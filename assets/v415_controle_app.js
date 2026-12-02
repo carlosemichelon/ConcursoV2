@@ -147,7 +147,7 @@ async function loadTaxonomy(){
    seedCatalogDisciplines();refresh();refreshTaxonomy();$('bm240TaxStatus').textContent='Assuntos da conta autenticada carregados.';
   }catch(e){$('bm240TaxStatus').textContent='Assuntos indisponíveis; registro manual preservado.'}
  }
-function go(id){root.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));root.querySelectorAll('section.pane').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='painel')renderDashboard();if(id==='relatorios')renderReports();if(id==='historico')renderHistory();if(id==='planejamento'&&planningRendered!==planningKey())renderSubjects();if(id==='ciclo')renderCycle();if(id==='revisoes')renderReviews();if(id==='backup')renderBackup();if(id==='calendarioControle')renderCalendar();resize()}
+function go(id){root.querySelectorAll('#tabs button').forEach(b=>{const selected=b.dataset.tab===id;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});root.querySelectorAll('section.pane').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='painel')renderDashboard();if(id==='relatorios')renderReports();if(id==='historico')renderHistory();if(id==='planejamento'&&planningRendered!==planningKey())renderSubjects();if(id==='ciclo')renderCycle();if(id==='revisoes')renderReviews();if(id==='backup')renderBackup();if(id==='calendarioControle')renderCalendar();resize()}
 function resize(){}
 function toggleMessage(id,text){$(id).textContent=text}
 function reportRows(){
@@ -345,7 +345,7 @@ function renderCalendar(){
   dates=Array.from({length:offset+last},(_,i)=>i<offset?'':today(new Date(y,m,1+i-offset)));
  }
  $('calTitle').textContent=mode==='month'?base.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):mode==='week'?'Semana de '+dates[0]+' a '+dates[6]:'Dia '+cal.date;
- root.querySelectorAll('[data-cal-mode]').forEach(b=>b.classList.toggle('active',b.dataset.calMode===mode));
+ root.querySelectorAll('[data-cal-mode]').forEach(b=>{const selected=b.dataset.calMode===mode;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
  $('calGrid').innerHTML=(mode==='month'?'<div class="bm240-weeklabels">'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(n=>'<span>'+n+'</span>').join('')+'</div>':'')+
  '<div class="bm240-days">'+dates.map(day=>{
  if(!day)return '<div class="bm240-pad"></div>';
@@ -353,7 +353,7 @@ function renderCalendar(){
  const plans=data.plans.filter(p=>!p.deletedAt&&p.date===day);
  const pending=plans.filter(p=>!p.doneAt).length;
  const label=calParse(day).toLocaleDateString('pt-BR',{weekday:mode==='day'?'long':'short',day:'2-digit'});
- return '<button type="button" class="bm240-day'+(cal.selected===day?' selected':'')+'" data-cal-day="'+day+'" aria-label="'+esc(day)+'"><b>'+esc(label)+'</b><span>'+esc(timeText(done))+'</span><small>'+plans.length+' previstas · '+pending+' pendentes</small></button>';
+ return '<button type="button" class="bm240-day'+(cal.selected===day?' selected':'')+'" data-cal-day="'+day+'" aria-pressed="'+String(cal.selected===day)+'" aria-label="'+esc(day)+'"><b>'+esc(label)+'</b><span>'+esc(timeText(done))+'</span><small>'+plans.length+' previstas · '+pending+' pendentes</small></button>';
  }).join('')+'</div>';
  const when=cal.selected;
  $('calDayTitle').textContent='Atividades de '+calParse(when).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
