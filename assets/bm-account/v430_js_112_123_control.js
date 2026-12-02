@@ -131,7 +131,7 @@ const mount=async()=>{
   await new Promise((resolve,reject)=>{
    if(typeof window.BM240ControlInit==='function')return resolve();
    const script=document.createElement('script');
-   script.src='assets/v415_controle_app.js?v=session-planning-2';
+   script.src='assets/v415_controle_app.js?v=session-planning-2-calnav2';
    script.onload=resolve;script.onerror=()=>reject(Error('Módulo de estudos não carregou'));
    document.head.append(script);
   });
